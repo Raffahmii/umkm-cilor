@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
-import { KODE_AKSES } from '../config/akses'
+import { KODE_AKSES } from '../config/kode'
 import { Icon } from './ui'
 
 export default function KodeModal({ onTutup }) {

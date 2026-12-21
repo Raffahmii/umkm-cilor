@@ -121,6 +121,7 @@ src/
     menu.js                daftar menu
     site.js                pengaturan website
   config/
+    kode.js                sumber kode akses (env, akses.js, atau bawaan)
     akses.example.js       contoh kode akses (salin ke akses.js)
   hooks.js  utils.js  styles.css
 public/images/             logo.jpeg dan foto menu
@@ -140,12 +141,20 @@ npm run dev
 
 Buka alamat yang tampil (biasanya `http://localhost:5173`). Build produksi: `npm run build`.
 
+## Deploy ke Vercel
+
+1. Import repo GitHub ke Vercel (framework terdeteksi Vite, build `npm run build`, output `dist`).
+2. Di **Settings, Environment Variables**, tambahkan `VITE_KODE_AKSES` berisi kode akses pemilik, lalu **Redeploy**.
+3. Tanpa variabel itu, website tetap berhasil di-build dan kode akses memakai nilai bawaan `ganti-kode-ini`, jadi segera ganti.
+
+Catatan: nilai berawalan `VITE_` ikut tertanam di hasil build sehingga bisa terlihat dari browser. Ini batasan yang sama dengan kode akses lokal (lihat Keterbatasan).
+
 ## Konfigurasi
 
 - **Menu**: edit `src/data/menu.js` (nama, kategori, harga, gambar). Taruh foto di `public/images/` lalu tulis `'/images/nama-file.jpg'`. Gambar kosong menampilkan placeholder.
 - **Pengaturan**: edit `src/data/site.js`: nomor WhatsApp, jam buka, ongkir per km, minimal pesanan, titik A (koordinat penjual), daftar kecamatan, batas peta, FAQ.
 - **Logo dan favicon**: letakkan `public/images/logo.jpeg`.
-- **Kode akses pemilik**: edit `src/config/akses.js`. Buka lewat tombol "Khusus pemilik" di footer.
+- **Kode akses pemilik**: lokal lewat `src/config/akses.js` (salinan dari `akses.example.js`, tidak ikut GitHub), atau di hosting lewat variabel lingkungan `VITE_KODE_AKSES`. Prioritas dibaca di `src/config/kode.js`. Buka lewat tombol "Khusus pemilik" di footer.
 
 ## Area layanan
 
