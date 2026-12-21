@@ -7,7 +7,7 @@ import Nav from '../components/Nav'
 import KodeModal from '../components/KodeModal'
 import OrderSection from '../components/OrderSection'
 import { rp } from '../utils'
-import { gulir, useReveal, useScrollSpy, useVisible } from '../hooks'
+import { gulir, useReveal, useScrollSpy, useVisible, useScrollProgress } from '../hooks'
 
 const TICK = ['Pesan lewat website', 'Antar atau ambil sendiri', 'Ongkir dihitung lewat peta', 'Langsung ke WhatsApp', 'Cilor hangat setiap hari']
 
@@ -19,6 +19,7 @@ export default function Landing({ cart, ubah }) {
   const total = MENU.reduce((a, m) => a + m.harga * (cart[m.id] || 0), 0)
   const aktif = useScrollSpy(['home', 'menu', 'pesan', 'faq', 'kontak'])
   useReveal()
+  useScrollProgress()
 
   return (
     <>

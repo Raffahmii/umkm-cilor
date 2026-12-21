@@ -30,3 +30,32 @@ export function useVisible(id) {
   }, [])
   return v
 }
+
+// Progress scroll dengan easing: nilai --p mengejar posisi scroll secara halus (bukan loncat).
+export function useScrollProgress() {
+  useEffect(() => {
+    const root = document.documentElement
+    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    let cur = 0, target = 0, raf = 0
+    const read = () => {
+      const max = root.scrollHeight - window.innerHeight
+      target = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0
+    }
+    const tick = () => {
+      cur += (target - cur) * (reduce ? 1 : 0.12)
+      if (Math.abs(target - cur) < 0.0004) cur = target
+      root.style.setProperty('--p', cur.toFixed(4))
+      raf = cur !== target ? requestAnimationFrame(tick) : 0
+    }
+    const update = () => { read(); if (!raf) raf = requestAnimationFrame(tick) }
+    root.classList.add('has-progress')
+    read(); cur = target; root.style.setProperty('--p', cur.toFixed(4))
+    window.addEventListener('scroll', update, { passive: true })
+    window.addEventListener('resize', update)
+    const ro = new ResizeObserver(update); ro.observe(document.body)
+    return () => {
+      window.removeEventListener('scroll', update); window.removeEventListener('resize', update)
+      ro.disconnect(); cancelAnimationFrame(raf); root.classList.remove('has-progress'); root.style.removeProperty('--p')
+    }
+  }, [])
+}

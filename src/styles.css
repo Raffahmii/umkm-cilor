@@ -175,11 +175,10 @@ input:focus,textarea:focus{outline:0;border-color:var(--m);box-shadow:0 0 0 3px 
  .shell{grid-template-columns:230px 1fr}.side{flex-direction:column;padding:22px 14px}.side .logo{display:flex}.side .exit{margin:auto 0 0}.dmain{padding:34px}
 }
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}.rv{opacity:1;transform:none}}
-/* ===== Progress bar scroll (menempel di tepi bawah navbar, CSS murni) ===== */
-body::before,body::after{content:"";position:fixed;left:0;right:0;height:4px;top:calc(var(--navh) + env(safe-area-inset-top,0px) - 2px);pointer-events:none}
-body::after{z-index:51;background:rgba(125,10,10,.08)}
-body::before{z-index:52;background:linear-gradient(90deg,#E0584F,#BF3131 45%,#7D0A0A);border-radius:0 99px 99px 0;box-shadow:0 0 12px rgba(191,49,49,.55);transform:scaleX(0);transform-origin:0 50%}
-@supports (animation-timeline:scroll()){
- body::before{animation:scroll-progress linear both;animation-timeline:scroll(root block)}
-}
-@keyframes scroll-progress{to{transform:scaleX(1)}}
+
+/* ===== Scroll: scrollbar bawaan disembunyikan, diganti progress bar halus (diatur oleh useScrollProgress di hooks.js) ===== */
+html{scrollbar-width:none;-ms-overflow-style:none}
+html::-webkit-scrollbar,body::-webkit-scrollbar{width:0;height:0;display:none}
+html.has-progress body::before,html.has-progress body::after{content:"";position:fixed;left:0;right:0;height:4px;top:calc(var(--navh) + env(safe-area-inset-top,0px) - 2px);pointer-events:none}
+html.has-progress body::after{z-index:51;background:rgba(125,10,10,.08)}
+html.has-progress body::before{z-index:52;background:linear-gradient(90deg,#E0584F,#BF3131 45%,#7D0A0A);border-radius:0 99px 99px 0;box-shadow:0 0 12px rgba(191,49,49,.55);transform:scaleX(var(--p,0));transform-origin:0 50%;will-change:transform}
